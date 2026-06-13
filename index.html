@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Law's Music Academy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --ink:    #0D0F1A;
+      --gold:   #C8A84B;
+      --gold-lt:#E8C96A;
+      --chalk:  #F5F2EB;
+      --slate:  #3A3D52;
+      --mid:    #6B6F88;
+      --white:  #FFFFFF;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'DM Sans', sans-serif; background: var(--ink); color: var(--chalk); overflow-x: hidden; }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.25rem 5vw;
+      background: rgba(13,15,26,0.82);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(200,168,75,0.12);
+      transition: background 0.3s;
+    }
+    .nav-logo { display: flex; flex-direction: column; line-height: 1; }
+    .nav-logo .word-law { font-family: 'Playfair Display', serif; font-size: 1.65rem; font-weight: 900; letter-spacing: 0.08em; color: var(--gold); }
+    .nav-logo .word-sub { font-size: 0.62rem; font-weight: 500; letter-spacing: 0.28em; color: var(--mid); text-transform: uppercase; margin-top: 1px; }
+    .nav-links { display: flex; gap: 2.4rem; list-style: none; }
+    .nav-links a { text-decoration: none; font-size: 0.82rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--chalk); opacity: 0.7; transition: opacity 0.2s, color 0.2s; }
+    .nav-links a:hover { opacity: 1; color: var(--gold); }
+    .nav-cta { background: var(--gold); color: var(--ink); border: none; padding: 0.6rem 1.4rem; font-family: 'DM Sans', sans-serif; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer; transition: background 0.2s, transform 0.15s; }
+    .nav-cta:hover { background: var(--gold-lt); transform: translateY(-1px); }
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; }
+    .hamburger span { display: block; width: 24px; height: 2px; background: var(--chalk); }
+
+    /* HERO */
+    #hero { min-height: 100vh; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; padding: 8rem 5vw 5rem; }
+    .hero-bg { position: absolute; inset: 0; z-index: 0; background: radial-gradient(ellipse 80% 60% at 50% 40%, rgba(200,168,75,0.07) 0%, transparent 70%), linear-gradient(180deg, #0D0F1A 0%, #111420 100%); }
+    #wave-canvas { position: absolute; bottom: 0; left: 0; right: 0; width: 100%; height: 240px; z-index: 1; opacity: 0.35; }
+    .hero-content { position: relative; z-index: 2; text-align: center; max-width: 820px; }
+    .hero-eyebrow { display: inline-block; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.28em; text-transform: uppercase; color: var(--gold); border: 1px solid rgba(200,168,75,0.35); padding: 0.35rem 1rem; margin-bottom: 2rem; }
+    .hero-title { font-family: 'Playfair Display', serif; font-size: clamp(3rem, 8vw, 6.5rem); font-weight: 900; line-height: 1.0; color: var(--white); margin-bottom: 1.6rem; }
+    .hero-title em { font-style: italic; color: var(--gold); }
+    .hero-sub { font-size: clamp(1rem, 2vw, 1.2rem); font-weight: 300; color: var(--mid); line-height: 1.7; max-width: 520px; margin: 0 auto 2.8rem; }
+    .hero-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    .btn-primary { background: var(--gold); color: var(--ink); border: none; padding: 0.9rem 2.2rem; font-family: 'DM Sans', sans-serif; font-size: 0.9rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer; transition: background 0.2s, transform 0.15s; text-decoration: none; display: inline-block; }
+    .btn-primary:hover { background: var(--gold-lt); transform: translateY(-2px); }
+    .btn-ghost { background: transparent; color: var(--chalk); border: 1px solid rgba(245,242,235,0.35); padding: 0.9rem 2.2rem; font-family: 'DM Sans', sans-serif; font-size: 0.9rem; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer; transition: border-color 0.2s, color 0.2s, transform 0.15s; text-decoration: none; display: inline-block; }
+    .btn-ghost:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-2px); }
+    .hero-scroll { position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%); z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 0.5rem; font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--mid); }
+    .scroll-line { width: 1px; height: 48px; background: linear-gradient(to bottom, var(--gold), transparent); animation: scrollPulse 1.8s ease-in-out infinite; }
+    @keyframes scrollPulse { 0%,100%{opacity:0.4;transform:scaleY(1)} 50%{opacity:1;transform:scaleY(1.15)} }
+
+    /* STATS */
+    .stats-bar { background: var(--slate); padding: 2.2rem 5vw; display: flex; justify-content: center; flex-wrap: wrap; }
+    .stat-item { flex: 1; min-width: 160px; text-align: center; padding: 1rem 2rem; border-right: 1px solid rgba(255,255,255,0.08); }
+    .stat-item:last-child { border-right: none; }
+    .stat-num { font-family: 'Playfair Display', serif; font-size: 2.6rem; font-weight: 900; color: var(--gold); line-height: 1; }
+    .stat-label { font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--mid); margin-top: 0.4rem; }
+
+    /* SECTIONS */
+    section { padding: 6rem 5vw; }
+    .section-eyebrow { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.28em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.8rem; }
+    .section-title { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 700; color: var(--white); line-height: 1.15; margin-bottom: 1.2rem; }
+    .section-title em { font-style: italic; color: var(--gold); }
+    .section-body { font-size: 1.05rem; color: var(--mid); line-height: 1.8; max-width: 520px; }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; max-width: 1200px; margin: 0 auto; }
+
+    /* ABOUT */
+    #about { background: var(--ink); }
+    .about-frame { width: 100%; aspect-ratio: 4/5; background: var(--slate); position: relative; overflow: hidden; }
+    .about-frame::before { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(200,168,75,0.12) 0%, rgba(58,61,82,0.5) 100%); }
+    .about-inner-icon { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+    .gold-accent-box { position: absolute; bottom: -1.5rem; right: -1.5rem; width: 160px; height: 160px; background: var(--gold); z-index: -1; }
+    .about-visual { position: relative; }
+    .about-quote { position: absolute; bottom: 2rem; left: -2rem; background: var(--ink); border-left: 3px solid var(--gold); padding: 1.2rem 1.5rem; max-width: 280px; font-family: 'Playfair Display', serif; font-style: italic; font-size: 1rem; color: var(--chalk); line-height: 1.5; }
+    .about-list { margin-top: 2rem; display: flex; flex-direction: column; gap: 1rem; }
+    .about-item { display: flex; align-items: flex-start; gap: 1rem; }
+    .about-item-icon { width: 36px; height: 36px; flex-shrink: 0; background: rgba(200,168,75,0.12); display: flex; align-items: center; justify-content: center; }
+    .about-item-icon svg { width: 16px; height: 16px; stroke: var(--gold); fill: none; }
+    .about-item-text h4 { font-size: 0.9rem; font-weight: 600; color: var(--white); margin-bottom: 0.2rem; }
+    .about-item-text p { font-size: 0.85rem; color: var(--mid); line-height: 1.6; }
+
+    /* COURSES */
+    #courses { background: #0a0c16; }
+    .courses-header { max-width: 1200px; margin: 0 auto 3.5rem; }
+    .courses-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.5px; max-width: 1200px; margin: 0 auto; }
+    .course-card { background: var(--slate); padding: 2.2rem 2rem; position: relative; overflow: hidden; transition: background 0.3s, transform 0.25s; cursor: default; }
+    .course-card::after { content: ''; position: absolute; bottom: 0; left: 0; height: 3px; width: 0; background: var(--gold); transition: width 0.35s ease; }
+    .course-card:hover { background: #2d3047; transform: translateY(-4px); }
+    .course-card:hover::after { width: 100%; }
+    .course-icon { width: 48px; height: 48px; margin-bottom: 1.4rem; display: flex; align-items: center; justify-content: center; background: rgba(200,168,75,0.1); }
+    .course-icon svg { width: 24px; height: 24px; stroke: var(--gold); fill: none; }
+    .course-title { font-family: 'Playfair Display', serif; font-size: 1.35rem; font-weight: 700; color: var(--white); margin-bottom: 0.7rem; }
+    .course-desc { font-size: 0.88rem; color: var(--mid); line-height: 1.7; margin-bottom: 1.4rem; }
+    .course-ages { font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); font-weight: 600; }
+
+    /* WHY */
+    #why { background: var(--ink); }
+    .why-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 2rem; max-width: 1200px; margin: 3rem auto 0; }
+    .why-item { display: flex; flex-direction: column; gap: 0.8rem; }
+    .why-num { font-family: 'Playfair Display', serif; font-size: 3.5rem; font-weight: 900; color: rgba(200,168,75,0.15); line-height: 1; }
+    .why-title { font-size: 1rem; font-weight: 600; color: var(--white); }
+    .why-text { font-size: 0.87rem; color: var(--mid); line-height: 1.7; }
+
+    /* TESTIMONIALS */
+    #testimonials { background: var(--slate); overflow: hidden; }
+    .test-track-wrapper { overflow: hidden; margin-top: 3rem; position: relative; }
+    .test-track { display: flex; gap: 1.5rem; animation: scrollTrack 40s linear infinite; width: max-content; }
+    .test-track:hover { animation-play-state: paused; }
+    @keyframes scrollTrack { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+    .test-card { background: var(--ink); padding: 2rem; min-width: 340px; max-width: 340px; border-top: 3px solid var(--gold); flex-shrink: 0; }
+    .test-stars { color: var(--gold); font-size: 1rem; letter-spacing: 0.1em; margin-bottom: 1rem; }
+    .test-quote { font-family: 'Playfair Display', serif; font-style: italic; font-size: 1rem; color: var(--chalk); line-height: 1.65; margin-bottom: 1.4rem; }
+    .test-author { font-size: 0.78rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); }
+    .test-role { font-size: 0.75rem; color: var(--mid); margin-top: 0.2rem; }
+
+    /* ENROLL CTA */
+    #enroll { background: var(--gold); padding: 6rem 5vw; text-align: center; position: relative; overflow: hidden; }
+    #enroll::before { content: "LAW'S"; position: absolute; top: -0.2em; left: 50%; transform: translateX(-50%); font-family: 'Playfair Display', serif; font-size: clamp(8rem,20vw,18rem); font-weight: 900; color: rgba(13,15,26,0.06); white-space: nowrap; pointer-events: none; line-height: 1; }
+    .enroll-title { font-family: 'Playfair Display', serif; font-size: clamp(2rem,5vw,4rem); font-weight: 900; color: var(--ink); margin-bottom: 1rem; position: relative; }
+    .enroll-sub { font-size: 1.05rem; color: rgba(13,15,26,0.65); margin-bottom: 2.5rem; max-width: 500px; margin-left: auto; margin-right: auto; position: relative; }
+    .enroll-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; position: relative; }
+    .btn-dark { background: var(--ink); color: var(--gold); border: none; padding: 1rem 2.6rem; font-family: 'DM Sans', sans-serif; font-size: 0.9rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; cursor: pointer; transition: background 0.2s, transform 0.15s; text-decoration: none; display: inline-block; }
+    .btn-dark:hover { background: #1a1d30; transform: translateY(-2px); }
+    .btn-outline-dark { background: transparent; color: var(--ink); border: 2px solid var(--ink); padding: 1rem 2.6rem; font-family: 'DM Sans', sans-serif; font-size: 0.9rem; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase; cursor: pointer; transition: background 0.2s, color 0.2s, transform 0.15s; text-decoration: none; display: inline-block; }
+    .btn-outline-dark:hover { background: var(--ink); color: var(--gold); transform: translateY(-2px); }
+
+    /* FOOTER */
+    footer { background: #080a12; padding: 4rem 5vw 2rem; }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1.5fr; gap: 3rem; max-width: 1200px; margin: 0 auto 3rem; }
+    .footer-brand .word-law { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 900; color: var(--gold); line-height: 1; }
+    .footer-brand .word-sub { font-size: 0.6rem; letter-spacing: 0.28em; text-transform: uppercase; color: var(--mid); display: block; margin-top: 3px; }
+    .footer-tagline { font-size: 0.88rem; color: var(--mid); line-height: 1.7; margin-top: 1.2rem; max-width: 260px; }
+    .footer-social { display: flex; gap: 0.8rem; margin-top: 1.5rem; }
+    .social-btn { width: 36px; height: 36px; border: 1px solid rgba(255,255,255,0.12); display: flex; align-items: center; justify-content: center; transition: border-color 0.2s, background 0.2s; text-decoration: none; }
+    .social-btn svg { width: 16px; height: 16px; fill: var(--mid); transition: fill 0.2s; }
+    .social-btn:hover { border-color: var(--gold); background: rgba(200,168,75,0.1); }
+    .social-btn:hover svg { fill: var(--gold); }
+    .footer-col h4 { font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-bottom: 1.2rem; }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.65rem; }
+    .footer-col ul li a { text-decoration: none; font-size: 0.88rem; color: var(--mid); transition: color 0.2s; }
+    .footer-col ul li a:hover { color: var(--chalk); }
+    .footer-contact p { font-size: 0.88rem; color: var(--mid); line-height: 1.7; }
+    .footer-contact a { color: var(--gold); text-decoration: none; }
+    .footer-bottom { max-width: 1200px; margin: 0 auto; border-top: 1px solid rgba(255,255,255,0.06); padding-top: 1.5rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; }
+    .footer-bottom p { font-size: 0.75rem; color: var(--mid); }
+
+    /* MOBILE */
+    .mobile-menu { display: none; position: fixed; inset: 0; z-index: 99; background: var(--ink); flex-direction: column; align-items: center; justify-content: center; gap: 2rem; }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 700; color: var(--chalk); text-decoration: none; transition: color 0.2s; }
+    .mobile-menu a:hover { color: var(--gold); }
+    .mobile-close { position: absolute; top: 1.5rem; right: 5vw; background: none; border: none; cursor: pointer; font-size: 2rem; color: var(--chalk); }
+
+    @media (max-width: 900px) {
+      .nav-links, .nav-cta { display: none; }
+      .hamburger { display: flex; }
+      .two-col { grid-template-columns: 1fr; gap: 3rem; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .gold-accent-box { display: none; }
+      .about-quote { left: 0; bottom: -4rem; position: relative; max-width: 100%; }
+    }
+    @media (max-width: 600px) {
+      section { padding: 4rem 5vw; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .stat-item { min-width: 120px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .scroll-line, .test-track { animation: none; }
+    }
+  </style>
+</head>
+<body>
+
+<nav id="navbar">
+  <div class="nav-logo">
+    <span class="word-law">LAW'S</span>
+    <span class="word-sub">Music Academy</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#courses">Courses</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#testimonials">Stories</a></li>
+  </ul>
+  <button class="nav-cta" onclick="document.getElementById('enroll').scrollIntoView({behavior:'smooth'})">Enroll Now</button>
+  <button class="hamburger" id="ham" aria-label="Open menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" id="mobileClose" aria-label="Close">×</button>
+  <a href="#about" class="mm-link">About</a>
+  <a href="#courses" class="mm-link">Courses</a>
+  <a href="#why" class="mm-link">Why Us</a>
+  <a href="#testimonials" class="mm-link">Stories</a>
+  <a href="#enroll" class="mm-link" style="color:var(--gold)">Enroll</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <canvas id="wave-canvas" aria-hidden="true"></canvas>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Discover Your Sound</div>
+    <h1 class="hero-title">Where <em>Music</em><br>Finds Its Voice</h1>
+    <p class="hero-sub">Professional music training for all ages — from your first note to your first performance. Learn, grow, and play at Law's Music Academy.</p>
+    <div class="hero-actions">
+      <a href="#enroll" class="btn-primary">Start Your Journey</a>
+      <a href="#courses" class="btn-ghost">Explore Courses</a>
+    </div>
+  </div>
+  <div class="hero-scroll" aria-hidden="true">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stat-item"><div class="stat-num" data-target="500">0</div><div class="stat-label">Students Trained</div></div>
+  <div class="stat-item"><div class="stat-num" data-target="8">0</div><div class="stat-label">Instruments Taught</div></div>
+  <div class="stat-item"><div class="stat-num" data-target="10">0</div><div class="stat-label">Years of Excellence</div></div>
+  <div class="stat-item"><div class="stat-num" data-target="98">0</div><div class="stat-label">% Student Satisfaction</div></div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="two-col">
+    <div class="about-visual">
+      <div class="about-frame">
+        <div class="about-inner-icon">
+          <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:220px;height:220px;opacity:0.25;stroke:#C8A84B;stroke-width:1.2">
+            <path d="M15 75 C15 38 50 20 88 26 L100 32 L100 78 Q82 96 50 96 L26 96 Z"/>
+            <line x1="26" y1="96" x2="26" y2="110"/><line x1="50" y1="96" x2="50" y2="110"/>
+            <path d="M38 50 L38 72 M47 46 L47 70 M56 44 L56 68 M68 46 L68 70 M77 50 L77 72"/>
+          </svg>
+        </div>
+      </div>
+      <div class="gold-accent-box"></div>
+      <div class="about-quote">
+        "Music gives a soul to the universe, wings to the mind, flight to the imagination."
+        <div style="margin-top:0.6rem;font-style:normal;font-size:0.72rem;color:var(--mid);font-family:'DM Sans',sans-serif;letter-spacing:0.1em;text-transform:uppercase;">— Plato</div>
+      </div>
+    </div>
+    <div>
+      <div class="section-eyebrow">Our Story</div>
+      <h2 class="section-title">More Than Lessons —<br><em>A Musical Home</em></h2>
+      <p class="section-body">At Law's Music Academy, we believe music education shapes more than musicians — it builds confidence, discipline, and creativity. Our experienced faculty nurture every student at their own pace, in a warm and inspiring environment.</p>
+      <div class="about-list">
+        <div class="about-item">
+          <div class="about-item-icon">
+            <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          </div>
+          <div class="about-item-text"><h4>Expert Instructors</h4><p>Professionally trained teachers with years of performance and teaching experience.</p></div>
+        </div>
+        <div class="about-item">
+          <div class="about-item-icon">
+            <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/><circle cx="9" cy="7" r="4"/></svg>
+          </div>
+          <div class="about-item-text"><h4>All Ages Welcome</h4><p>From toddlers to adults — it's never too early or too late to start your musical journey.</p></div>
+        </div>
+        <div class="about-item">
+          <div class="about-item-icon">
+            <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </div>
+          <div class="about-item-text"><h4>Performance Opportunities</h4><p>Regular recitals and showcases give students the stage to shine and build lasting confidence.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COURSES -->
+<section id="courses">
+  <div class="courses-header">
+    <div class="section-eyebrow">What We Offer</div>
+    <h2 class="section-title">Find Your <em>Instrument</em></h2>
+  </div>
+  <div class="courses-grid">
+    <div class="course-card">
+      <div class="course-icon">
+        <svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="1"/><line x1="7" y1="5" x2="7" y2="14"/><line x1="12" y1="5" x2="12" y2="14"/><line x1="17" y1="5" x2="17" y2="14"/><rect x="4.5" y="5" width="2" height="7" rx="0.5" style="fill:rgba(200,168,75,0.4);stroke:none"/><rect x="9.5" y="5" width="2" height="7" rx="0.5" style="fill:rgba(200,168,75,0.4);stroke:none"/><rect x="14.5" y="5" width="2" height="7" rx="0.5" style="fill:rgba(200,168,75,0.4);stroke:none"/></svg>
+      </div>
+      <div class="course-title">Piano</div>
+      <p class="course-desc">From classical technique to contemporary styles — develop touch, expression, and musicality at the keyboard.</p>
+      <div class="course-ages">Ages 4 &amp; Up</div>
+    </div>
+    <div class="course-card">
+      <div class="course-icon">
+        <svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+      </div>
+      <div class="course-title">Guitar</div>
+      <p class="course-desc">Acoustic, electric, or classical — master chords, scales, and your own personal playing style.</p>
+      <div class="course-ages">Ages 6 &amp; Up</div>
+    </div>
+    <div class="course-card">
+      <div class="course-icon">
+        <svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v10.55A4 4 0 1010 17V7l8-2v4"/><circle cx="8" cy="17" r="2"/></svg>
+      </div>
+      <div class="course-title">Vocals</div>
+      <p class="course-desc">Unlock the full power of your voice — breath control, pitch, performance, and true stage presence.</p>
+      <div class="course-ages">Ages 8 &amp; Up</div>
+    </div>
+    <div class="course-card">
+      <div class="course-icon">
+        <svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="10" x2="20" y2="10"/><line x1="12" y1="6" x2="12" y2="20"/><circle cx="12" cy="20" r="2"/></svg>
+      </div>
+      <div class="course-title">Violin</div>
+      <p class="course-desc">Discover the elegance of strings — from first bow strokes to rich melodic expression and ensemble playing.</p>
+      <div class="course-ages">Ages 5 &amp; Up</div>
+    </div>
+    <div class="course-card">
+      <div class="course-icon">
+        <svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="17" r="3"/><circle cx="17" cy="17" r="3"/><path d="M7 14V7l10-3v7"/><line x1="7" y1="10" x2="17" y2="7"/></svg>
+      </div>
+      <div class="course-title">Drums &amp; Percussion</div>
+      <p class="course-desc">Build rhythm, coordination, and groove across all musical styles — from pop to jazz to world music.</p>
+      <div class="course-ages">Ages 6 &amp; Up</div>
+    </div>
+    <div class="course-card">
+      <div class="course-icon">
+        <svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 8h10M7 12h7M7 16h4"/></svg>
+      </div>
+      <div class="course-title">Music Theory</div>
+      <p class="course-desc">Understand the language behind the music — notation, harmony, rhythm, and composition fundamentals.</p>
+      <div class="course-ages">All Ages</div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="why">
+  <div style="max-width:1200px;margin:0 auto">
+    <div class="section-eyebrow">Why Law's</div>
+    <h2 class="section-title">The Difference You'll <em>Feel</em></h2>
+    <div class="why-grid">
+      <div class="why-item">
+        <div class="why-num">01</div>
+        <div class="why-title">Personalised Learning</div>
+        <p class="why-text">Every student has a unique journey. Our curriculum adapts to your pace, goals, and musical taste — not the other way around.</p>
+      </div>
+      <div class="why-item">
+        <div class="why-num">02</div>
+        <div class="why-title">Live Performance Culture</div>
+        <p class="why-text">From intimate studio recitals to bigger showcases, we prepare students to own the stage from the very beginning.</p>
+      </div>
+      <div class="why-item">
+        <div class="why-num">03</div>
+        <div class="why-title">Modern &amp; Classical Styles</div>
+        <p class="why-text">Whether it's Beethoven or Beyoncé, we cover a wide spectrum — students learn to love all kinds of music.</p>
+      </div>
+      <div class="why-item">
+        <div class="why-num">04</div>
+        <div class="why-title">Flexible Scheduling</div>
+        <p class="why-text">Weekday and weekend slots available. We work around school, work, and life — because music should fit your world.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div style="max-width:1200px;margin:0 auto">
+    <div class="section-eyebrow">Student Stories</div>
+    <h2 class="section-title">Words From Our <em>Community</em></h2>
+  </div>
+  <div class="test-track-wrapper">
+    <div class="test-track">
+      <div class="test-card"><div class="test-stars">★★★★★</div><p class="test-quote">"My daughter started piano at 5 and just performed her first recital. The instructors here are patient, encouraging, and truly gifted teachers."</p><div class="test-author">Priya R.</div><div class="test-role">Parent of Piano Student</div></div>
+      <div class="test-card"><div class="test-stars">★★★★★</div><p class="test-quote">"I picked up guitar at 42 — thought it was too late. Law's proved me completely wrong. Best decision I've made in years."</p><div class="test-author">Arjun M.</div><div class="test-role">Adult Guitar Student</div></div>
+      <div class="test-card"><div class="test-stars">★★★★★</div><p class="test-quote">"The vocal training here transformed my confidence on stage. My teacher understood exactly what I needed and helped me find my own voice."</p><div class="test-author">Sneha T.</div><div class="test-role">Vocals Student, 3 Years</div></div>
+      <div class="test-card"><div class="test-stars">★★★★★</div><p class="test-quote">"My son went from zero to performing at a school event within 6 months. The academy makes it fun and structured at the same time."</p><div class="test-author">Rajan &amp; Leena K.</div><div class="test-role">Parents of Drum Student</div></div>
+      <div class="test-card"><div class="test-stars">★★★★★</div><p class="test-quote">"They don't just teach instruments — they teach students to love music. My violin lessons are the highlight of my week, every week."</p><div class="test-author">Kavya S.</div><div class="test-role">Violin Student, Age 14</div></div>
+      <div class="test-card"><div class="test-stars">★★★★★</div><p class="test-quote">"The theory classes opened a whole new dimension for me. I finally understand what I've been playing by ear all these years."</p><div class="test-author">David J.</div><div class="test-role">Theory &amp; Guitar Student</div></div>
+      <!-- Cloned set for seamless loop -->
+      <div class="test-card"><div class="test-stars">★★★★★</div><p class="test-quote">"My daughter started piano at 5 and just performed her first recital. The instructors here are patient, encouraging, and truly gifted teachers."</p><div class="test-author">Priya R.</div><div class="test-role">Parent of Piano Student</div></div>
+      <div class="test-card"><div class="test-stars">★★★★★</div><p class="test-quote">"I picked up guitar at 42 — thought it was too late. Law's proved me completely wrong. Best decision I've made in years."</p><div class="test-author">Arjun M.</div><div class="test-role">Adult Guitar Student</div></div>
+      <div class="test-card"><div class="test-stars">★★★★★</div><p class="test-quote">"The vocal training here transformed my confidence on stage. My teacher understood exactly what I needed and helped me find my own voice."</p><div class="test-author">Sneha T.</div><div class="test-role">Vocals Student, 3 Years</div></div>
+      <div class="test-card"><div class="test-stars">★★★★★</div><p class="test-quote">"My son went from zero to performing at a school event within 6 months. The academy makes it fun and structured at the same time."</p><div class="test-author">Rajan &amp; Leena K.</div><div class="test-role">Parents of Drum Student</div></div>
+      <div class="test-card"><div class="test-stars">★★★★★</div><p class="test-quote">"They don't just teach instruments — they teach students to love music. My violin lessons are the highlight of my week, every week."</p><div class="test-author">Kavya S.</div><div class="test-role">Violin Student, Age 14</div></div>
+      <div class="test-card"><div class="test-stars">★★★★★</div><p class="test-quote">"The theory classes opened a whole new dimension for me. I finally understand what I've been playing by ear all these years."</p><div class="test-author">David J.</div><div class="test-role">Theory &amp; Guitar Student</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ENROLL CTA -->
+<section id="enroll">
+  <h2 class="enroll-title">Ready to Begin?</h2>
+  <p class="enroll-sub">Book a free trial lesson and discover the instrument that speaks to you. No experience needed — just curiosity.</p>
+  <div class="enroll-actions">
+    <a href="https://www.instagram.com/lawsmusicacademy" target="_blank" rel="noopener" class="btn-dark">Book a Trial Lesson</a>
+    <a href="https://www.instagram.com/lawsmusicacademy" target="_blank" rel="noopener" class="btn-outline-dark">Follow Us on Instagram</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand footer-col">
+      <div class="word-law">LAW'S</div>
+      <span class="word-sub">Music Academy</span>
+      <p class="footer-tagline">Nurturing musicians of all ages and abilities. Where passion meets practice and sound becomes art.</p>
+      <div class="footer-social">
+        <a href="https://www.instagram.com/lawsmusicacademy" target="_blank" rel="noopener" class="social-btn" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Courses</h4>
+      <ul>
+        <li><a href="#courses">Piano</a></li>
+        <li><a href="#courses">Guitar</a></li>
+        <li><a href="#courses">Vocals</a></li>
+        <li><a href="#courses">Violin</a></li>
+        <li><a href="#courses">Drums</a></li>
+        <li><a href="#courses">Music Theory</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Academy</h4>
+      <ul>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#why">Why Law's</a></li>
+        <li><a href="#testimonials">Student Stories</a></li>
+        <li><a href="#enroll">Enroll</a></li>
+      </ul>
+    </div>
+    <div class="footer-col footer-contact">
+      <h4>Connect</h4>
+      <p>Follow us on Instagram for the latest updates, student performances, and academy highlights.</p>
+      <p style="margin-top:1rem"><a href="https://www.instagram.com/lawsmusicacademy" target="_blank" rel="noopener">@lawsmusicacademy</a></p>
+      <p style="margin-top:1.5rem;font-size:0.82rem">📍 Enquire via Instagram DM for location &amp; timings</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Law's Music Academy. All rights reserved.</p>
+    <p style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em">WHERE MUSIC FINDS ITS VOICE</p>
+  </div>
+</footer>
+
+<script>
+  // Mobile menu
+  document.getElementById('ham').addEventListener('click', () => document.getElementById('mobileMenu').classList.add('open'));
+  document.getElementById('mobileClose').addEventListener('click', () => document.getElementById('mobileMenu').classList.remove('open'));
+  document.querySelectorAll('.mm-link').forEach(l => l.addEventListener('click', () => document.getElementById('mobileMenu').classList.remove('open')));
+
+  // Animated sound wave
+  const canvas = document.getElementById('wave-canvas');
+  const ctx = canvas.getContext('2d');
+  let t = 0;
+  function resizeCanvas() { canvas.width = canvas.offsetWidth; canvas.height = canvas.offsetHeight; }
+  resizeCanvas();
+  window.addEventListener('resize', resizeCanvas);
+
+  function drawWaves() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    const w = canvas.width, h = canvas.height;
+    const waves = [
+      { amp: 28, freq: 0.012, speed: 0.018, y: h * 0.55, color: 'rgba(200,168,75,0.55)', lw: 1.5 },
+      { amp: 18, freq: 0.018, speed: 0.026, y: h * 0.65, color: 'rgba(200,168,75,0.3)', lw: 1 },
+      { amp: 38, freq: 0.008, speed: 0.012, y: h * 0.40, color: 'rgba(200,168,75,0.2)', lw: 2 },
+      { amp: 12, freq: 0.024, speed: 0.034, y: h * 0.78, color: 'rgba(200,168,75,0.15)', lw: 0.8 },
+    ];
+    waves.forEach(wave => {
+      ctx.beginPath();
+      ctx.lineWidth = wave.lw;
+      ctx.strokeStyle = wave.color;
+      for (let x = 0; x <= w; x += 2) {
+        const y = wave.y + Math.sin(x * wave.freq + t * wave.speed * 60) * wave.amp
+                        + Math.sin(x * wave.freq * 1.7 + t * wave.speed * 40) * (wave.amp * 0.4);
+        x === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+    });
+    t += 0.016;
+    requestAnimationFrame(drawWaves);
+  }
+  drawWaves();
+
+  // Counter animation on scroll
+  function animateCounters() {
+    document.querySelectorAll('[data-target]').forEach(el => {
+      const target = +el.dataset.target;
+      let current = 0;
+      const inc = target / 60;
+      const timer = setInterval(() => {
+        current = Math.min(current + inc, target);
+        el.textContent = Math.round(current) + (target >= 98 ? '%' : '+');
+        if (current >= target) { el.textContent = target + (target >= 98 ? '%' : '+'); clearInterval(timer); }
+      }, 20);
+    });
+  }
+  const statsObs = new IntersectionObserver(entries => {
+    if (entries[0].isIntersecting) { animateCounters(); statsObs.disconnect(); }
+  }, { threshold: 0.4 });
+  statsObs.observe(document.querySelector('.stats-bar'));
+
+  // Scroll nav
+  window.addEventListener('scroll', () => {
+    document.getElementById('navbar').style.background = window.scrollY > 60 ? 'rgba(13,15,26,0.97)' : 'rgba(13,15,26,0.82)';
+  });
+</script>
+</body>
+</html>
